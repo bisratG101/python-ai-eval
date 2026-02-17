@@ -27,9 +27,9 @@ class Client:
             headers = {}
 
         if api:
-            if not self.oauth2_token or (
-                isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired
-            ):
+            # FIX: added `not isinstance(self.oauth2_token, OAuth2Token)` so that a token
+            # of the wrong type (e.g. a dict) also triggers a refresh, not just None or expired.
+            if not self.oauth2_token or not isinstance(self.oauth2_token, OAuth2Token) or self.oauth2_token.expired:
                 self.refresh_oauth2()
 
             if isinstance(self.oauth2_token, OAuth2Token):

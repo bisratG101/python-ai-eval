@@ -59,6 +59,36 @@ Create `EXPLANATION.md` (max 250 words) containing:
 - **Why does your fix solve it?**
 - **One realistic case / edge case your tests still don’t cover**
 
+## Running Tests
+
+### Locally
+
+1. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
+### With Docker
+
+1. Build the image:
+
+```bash
+docker build -t ai-assignment .
+```
+
+2. Run the tests:
+
+```bash
+docker run --rm ai-assignment
+```
+
 ## Submission
 
 - Submit a public GitHub repository URL containing your solution to the Google form link provided.
